@@ -459,11 +459,12 @@ class MaterialPlanning(object):
                 if self.item_id_to_name[target_item]['zh'] in ['作战记录', '龙门币']:
                     # 不显示经验和龙门币的转化
                     continue
-                materials = {self.item_id_to_name[self.item_name_to_id['zh'][k]][output_lang]: f'{v * t:.1f}'
+                count = int(t + 0.9)
+                materials = {self.item_id_to_name[self.item_name_to_id['zh'][k]][output_lang]: str(v * count)
                              for k, v in self.convertions_dct[self.item_id_to_name[target_item]['zh']].items()}
                 synthesis = {
                     "target": self.item_id_to_name[target_item][output_lang],
-                    "count": str(int(t+0.9)),
+                    "count": str(count),
                     "materials": materials
                 }
                 syntheses.append(synthesis)
